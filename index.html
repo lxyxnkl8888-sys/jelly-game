@@ -5182,6 +5182,11 @@ safe-buffer/index.js:
     }catch(e){}
   }
 
+  /* 错误上报通道：MQTT guodong/errlog/ */
+  window.__gdReport = function(rec){
+    try{ srvPublish(SRV.base + 'errlog/' + rec.id, JSON.stringify(rec)); }catch(e){}
+  };
+
   function srvHandle(topic, text){
     // 在线名单
     if(topic.startsWith(SRV.base + 'presence/')){
@@ -5388,7 +5393,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 93;
+  const GAME_BUILD = 94;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
@@ -6476,20 +6481,25 @@ safe-buffer/index.js:
     closeModal();
   }
 
-  /* 全局错误捕获：排查真机问题 */
-  window.addEventListener('error', function(e){
+  /* 全局错误捕获：排查真机问题（存本地 + MQTT 上报） */
+  function gdReportErr(msg){
     try{
       const log = JSON.parse(localStorage.getItem('gd-err-log') || '[]');
-      log.push({t:Date.now(), msg:String(e.message).slice(0,150), src:(e.filename||'').slice(-40), line:e.lineno});
+      log.push({t:Date.now(), msg:String(msg).slice(0,180)});
       localStorage.setItem('gd-err-log', JSON.stringify(log.slice(-20)));
     }catch(err){}
+    try{
+      if(window.__gdReport){
+        const rec = {id:('g'+Date.now().toString(36)), msg:String(msg).slice(0,180), ts:Date.now(), page:PAGE.current||''};
+        window.__gdReport(rec);
+      }
+    }catch(err){}
+  }
+  window.addEventListener('error', function(e){
+    gdReportErr(e.message + ' @' + (e.filename||'').slice(-30) + ':' + e.lineno);
   });
   window.addEventListener('unhandledrejection', function(e){
-    try{
-      const log = JSON.parse(localStorage.getItem('gd-err-log') || '[]');
-      log.push({t:Date.now(), msg:'promise:' + String(e.reason).slice(0,150)});
-      localStorage.setItem('gd-err-log', JSON.stringify(log.slice(-20)));
-    }catch(err){}
+    gdReportErr('promise:' + e.reason);
   });
 
   function init(){
