@@ -35,24 +35,24 @@
   /* ============ 全局液态玻璃 ============ */
   .modal, .modal .m-card, .gm-panel, .exit-dialog .ex-card, .online-panel,
   .ud-card, .kr-card, .mini-card{
-    background:rgba(28,36,52,.55) !important;
-    -webkit-backdrop-filter:blur(28px) saturate(180%) !important;
-    backdrop-filter:blur(28px) saturate(180%) !important;
+    background:linear-gradient(165deg,rgba(24,32,46,.96),rgba(16,22,32,.92)) !important;
+    -webkit-backdrop-filter:blur(48px) saturate(200%) !important;
+    backdrop-filter:blur(48px) saturate(200%) !important;
     border:1px solid rgba(255,255,255,.22) !important;
     box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25) !important;
   }
   body:not(.dark) .modal, body:not(.dark) .modal .m-card, body:not(.dark) .gm-panel,
   body:not(.dark) .exit-dialog .ex-card, body:not(.dark) .online-panel, body:not(.dark) .ud-card{
-    background:rgba(255,255,255,.55) !important;
+    background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(248,252,255,.9)) !important;
     border:1px solid rgba(255,255,255,.75) !important;
     box-shadow:0 18px 50px rgba(40,70,110,.22),inset 0 1px 0 rgba(255,255,255,.85) !important;
   }
   /* 顶栏玻璃 */
-  .topbar{background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.5);border-radius:22px;box-shadow:0 8px 24px rgba(40,70,110,.15)}
-  body.dark .topbar{background:rgba(20,28,40,.5);border-color:rgba(255,255,255,.16)}
+  .topbar{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.5);border-radius:22px;box-shadow:0 8px 24px rgba(40,70,110,.15)}
+  body.dark .topbar{background:rgba(20,28,40,.72);border-color:rgba(255,255,255,.16)}
   /* HUD 玻璃 */
-  .hud{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.6);border-radius:24px;box-shadow:0 10px 30px rgba(40,70,110,.18)}
-  body.dark .hud{background:rgba(18,26,38,.5);border-color:rgba(255,255,255,.15)}
+  .hud{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.6);border-radius:24px;box-shadow:0 10px 30px rgba(40,70,110,.18)}
+  body.dark .hud{background:rgba(18,26,38,.72);border-color:rgba(255,255,255,.15)}
   /* 大厅卡片玻璃 */
   .home-card{background:linear-gradient(155deg,rgba(255,255,255,.5),rgba(255,255,255,.28)) !important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.7) !important;box-shadow:0 12px 32px rgba(40,70,110,.18),inset 0 1px 0 rgba(255,255,255,.8) !important}
   body.dark .home-card{background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.05)) !important;border-color:rgba(255,255,255,.2) !important}
@@ -107,6 +107,99 @@
     100%{scale:1}
   }
   .tile.born{animation:tileBornJelly .42s cubic-bezier(.3,1.5,.5,1) both}
+
+
+  /* ============ 液态玻璃全覆盖 ============ */
+  /* 弹窗内的小卡片/行 */
+  .m-card, .set-row, .fps-picker, .more-row, .photo-entry,
+  .diff-row, .theme-row, .skin-row, .perf-row, .version-note{
+    background:rgba(255,255,255,.14) !important;
+    -webkit-backdrop-filter:blur(18px) saturate(160%) !important;
+    backdrop-filter:blur(18px) saturate(160%) !important;
+    border:1px solid rgba(255,255,255,.28) !important;
+    border-radius:16px;
+  }
+  body:not(.dark) .m-card, body:not(.dark) .set-row, body:not(.dark) .fps-picker,
+  body:not(.dark) .more-row, body:not(.dark) .photo-entry, body:not(.dark) .diff-row,
+  body:not(.dark) .theme-row, body:not(.dark) .skin-row, body:not(.dark) .perf-row{
+    background:rgba(255,255,255,.45) !important;
+    border:1px solid rgba(255,255,255,.65) !important;
+  }
+  /* toast 通知 */
+  .toast{
+    background:rgba(20,28,40,.72) !important;
+    -webkit-backdrop-filter:blur(24px) saturate(180%) !important;
+    backdrop-filter:blur(24px) saturate(180%) !important;
+    border:1px solid rgba(255,255,255,.25) !important;
+    border-radius:99px !important;
+    box-shadow:0 10px 30px rgba(0,0,0,.4) !important;
+  }
+  /* 退出确认框 */
+  .exit-dialog .ex-card{border-radius:26px !important}
+  .exit-dialog .ex-actions button{
+    background:rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:14px;
+  }
+  /* 关卡选择弹窗里的项 */
+  .level-item, .lv-item{
+    background:rgba(255,255,255,.12) !important;
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.22) !important;
+    border-radius:16px;
+  }
+  /* 大逃杀底部按钮玻璃 */
+  .ry-bets button, .ry-actions button{
+    background:rgba(255,255,255,.1) !important;
+    -webkit-backdrop-filter:blur(14px) saturate(150%);
+    backdrop-filter:blur(14px) saturate(150%);
+    border:1px solid rgba(255,255,255,.22) !important;
+    border-radius:14px;
+  }
+  .ry-bets button.sel, .ry-bets button.on{
+    background:linear-gradient(145deg,rgba(255,200,90,.9),rgba(255,160,40,.9)) !important;
+    border-color:rgba(255,210,120,.8) !important;
+  }
+  /* 投入金币主按钮保持金色玻璃 */
+  #royaleEnterBtn{
+    background:linear-gradient(145deg,rgba(255,190,70,.92),rgba(255,150,30,.92)) !important;
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,220,140,.8) !important;
+    box-shadow:0 8px 24px rgba(255,160,40,.4) !important;
+  }
+  /* 大厅金币胶囊 */
+  .home-coins{
+    background:rgba(255,255,255,.5) !important;
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    backdrop-filter:blur(16px) saturate(160%);
+    border:1px solid rgba(255,255,255,.75) !important;
+    border-radius:99px !important;
+  }
+  body.dark .home-coins{background:rgba(255,255,255,.12) !important;border-color:rgba(255,255,255,.22) !important}
+  /* GM 面板内按钮 */
+  .gm-panel button{
+    background:rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:12px;
+  }
+  /* 底部提示条 */
+  .home-tip, .game-tip{
+    background:rgba(255,255,255,.35) !important;
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.55) !important;
+    border-radius:16px !important;
+  }
+  body.dark .home-tip, body.dark .game-tip{
+    background:rgba(255,255,255,.08) !important;
+    border-color:rgba(255,255,255,.16) !important;
+  }
 
 </style>
 </head>
@@ -5521,7 +5614,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 102;
+  const GAME_BUILD = 103;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
