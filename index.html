@@ -4895,7 +4895,10 @@ safe-buffer/index.js:
 
 
   /* ---------- 开场动画：九张奖励照片 ---------- */
+  let __bootDone = false;
   function runBootSplash(done){
+    if(__bootDone){ if(done) done(); return; }   // 只跑一次，防止重复进入启动动画
+    __bootDone = true;
     const splash = document.getElementById('bootSplash');
     const wall = document.getElementById('bootWall');
     if(!splash || !wall){ if(done) done(); return; }
@@ -4936,6 +4939,7 @@ safe-buffer/index.js:
       if(finished) return;
       finished = true;
       clearTimeout(t1a); clearTimeout(t1b);
+      document.removeEventListener('pointerdown', finish, true);
       wall.classList.add('out');
       try{
         if(audioCtx && soundOn){
@@ -5393,7 +5397,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 97;
+  const GAME_BUILD = 98;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
