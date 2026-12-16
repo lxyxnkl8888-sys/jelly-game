@@ -5393,7 +5393,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 96;
+  const GAME_BUILD = 97;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
@@ -6141,6 +6141,10 @@ safe-buffer/index.js:
   const PAGE = { current:'home' };
 
   function showPage(name){
+    try{
+      const stack = new Error().stack.split('\n').slice(1,5).join(' | ').slice(0,200);
+      gdReportErr('showPage:'+name+' from:'+(PAGE.current||'')+' stack:'+stack);
+    }catch(e){}
     PAGE.current = name;
     const home = document.getElementById('homeScreen');
     const game = document.querySelector('.game');
