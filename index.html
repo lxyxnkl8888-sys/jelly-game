@@ -5446,7 +5446,7 @@ safe-buffer/index.js:
     client:null,
     connected:false,
     reconnectTimer:null,
-    base:'guodong/',
+    base:'gd_q7m2xv9k4/',
     myId: myPresenceId(),
     peers:{},          // id -> {name, city, ts}
     subs:[]
@@ -5491,7 +5491,7 @@ safe-buffer/index.js:
     }catch(e){}
   }
 
-  /* 错误上报通道：MQTT guodong/errlog/ */
+  /* 错误上报通道：MQTT <base>errlog/ */
   window.__gdReport = function(rec){
     try{ srvPublish(SRV.base + 'errlog/' + rec.id, JSON.stringify(rec)); }catch(e){}
   };
@@ -5702,7 +5702,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 104;
+  const GAME_BUILD = 105;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
@@ -6524,11 +6524,13 @@ safe-buffer/index.js:
   const PAGE = { current:'home' };
 
   let __lastLevelEnter = 0;   // 最近一次进入游戏页的时间
+  let __traceOn = false;
+  try{ __traceOn = localStorage.getItem('gd-trace') === '1'; }catch(e){}
   function showPage(name){
-    try{
+    if(__traceOn){ try{
       const stack = new Error().stack.split('\n').slice(1,5).join(' | ').slice(0,200);
       gdReportErr('showPage:'+name+' from:'+(PAGE.current||'')+' stack:'+stack);
-    }catch(e){}
+    }catch(e){} }
     // 刚进游戏页 1.5 秒内，禁止切回大厅（防误触弹回）
     if(name === 'home' && PAGE.current !== 'home' && Date.now() - __lastLevelEnter < 1500){
       gdReportErr('拦截:进游戏1.5秒内切回大厅');
