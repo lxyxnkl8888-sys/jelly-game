@@ -3773,7 +3773,12 @@ safe-buffer/index.js:
       if(b) setRoyaleBet(Number(b.dataset.bet));
     });
     if($('royaleEnterBtn')) $('royaleEnterBtn').addEventListener('click', royaleEnter);
-    if($('homeBtn')) $('homeBtn').addEventListener('click', () => { closeSettingsAnimated(); setTimeout(() => showPage('home'), 180); });
+    if($('homeBtn')) $('homeBtn').addEventListener('click', () => {
+      closeSettingsAnimated();
+      // 游戏中：弹确认框防误触（滑动时碰到顶栏按钮）
+      if(PAGE.current !== 'home'){ showExitDialog(); return; }
+      setTimeout(() => showPage('home'), 180);
+    });
     if($('ryCreateBtn')) $('ryCreateBtn').addEventListener('click', ryCreateRoom);
     if($('ryJoinBtn')) $('ryJoinBtn').addEventListener('click', ryJoinRoom);
     const exDlg = $('exitDialog');
@@ -4033,7 +4038,12 @@ safe-buffer/index.js:
       if(b) setRoyaleBet(Number(b.dataset.bet));
     });
     if($('royaleEnterBtn')) $('royaleEnterBtn').addEventListener('click', royaleEnter);
-    if($('homeBtn')) $('homeBtn').addEventListener('click', () => { closeSettingsAnimated(); setTimeout(() => showPage('home'), 180); });
+    if($('homeBtn')) $('homeBtn').addEventListener('click', () => {
+      closeSettingsAnimated();
+      // 游戏中：弹确认框防误触（滑动时碰到顶栏按钮）
+      if(PAGE.current !== 'home'){ showExitDialog(); return; }
+      setTimeout(() => showPage('home'), 180);
+    });
     if($('ryCreateBtn')) $('ryCreateBtn').addEventListener('click', ryCreateRoom);
     if($('ryJoinBtn')) $('ryJoinBtn').addEventListener('click', ryJoinRoom);
     const exDlg = $('exitDialog');
@@ -5397,7 +5407,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 98;
+  const GAME_BUILD = 99;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
@@ -6144,11 +6154,20 @@ safe-buffer/index.js:
   /* ---------- 页面切换 ---------- */
   const PAGE = { current:'home' };
 
+  let __lastLevelEnter = 0;   // 最近一次进入游戏页的时间
   function showPage(name){
     try{
       const stack = new Error().stack.split('\n').slice(1,5).join(' | ').slice(0,200);
       gdReportErr('showPage:'+name+' from:'+(PAGE.current||'')+' stack:'+stack);
     }catch(e){}
+    // 刚进游戏页 1.5 秒内，禁止切回大厅（防误触弹回）
+    if(name === 'home' && PAGE.current !== 'home' && Date.now() - __lastLevelEnter < 1500){
+      gdReportErr('拦截:进游戏1.5秒内切回大厅');
+      const ex = document.getElementById('exitDialog');
+      if(ex) ex.classList.remove('show');
+      return;
+    }
+    if(name !== 'home') __lastLevelEnter = Date.now();
     PAGE.current = name;
     const home = document.getElementById('homeScreen');
     const game = document.querySelector('.game');
