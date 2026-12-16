@@ -5393,7 +5393,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 94;
+  const GAME_BUILD = 95;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
@@ -6467,7 +6467,8 @@ safe-buffer/index.js:
     const exitDlg = document.getElementById('exitDialog');
     if(exitDlg && exitDlg.classList.contains('show')){ hideExitDialog(); return true; }
     if(anyModalOpen()){ closeAllPanels(); return true; }
-    if(PAGE.current !== 'home'){ showPage('home'); return true; }
+    // 游戏中（消消乐/大逃杀等）：弹确认框，防边缘手势误触直接弹回大厅
+    if(PAGE.current !== 'home'){ showExitDialog(); return true; }
     showExitDialog();
     return true;
   };
