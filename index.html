@@ -3773,16 +3773,20 @@ safe-buffer/index.js:
       if(b) setRoyaleBet(Number(b.dataset.bet));
     });
     if($('royaleEnterBtn')) $('royaleEnterBtn').addEventListener('click', royaleEnter);
-    if($('homeBtn')) $('homeBtn').addEventListener('click', () => {
-      closeSettingsAnimated();
-      // 游戏中：弹确认框防误触（滑动时碰到顶栏按钮）
-      if(PAGE.current !== 'home'){ showExitDialog(); return; }
-      setTimeout(() => showPage('home'), 180);
-    });
+    if($('homeBtn') && !$('homeBtn').dataset.bound){
+      $('homeBtn').dataset.bound = '1';
+      $('homeBtn').addEventListener('click', () => {
+        closeSettingsAnimated();
+        // 游戏中：弹确认框防误触（滑动时碰到顶栏按钮）
+        if(PAGE.current !== 'home'){ showExitDialog(); return; }
+        setTimeout(() => showPage('home'), 180);
+      });
+    }
     if($('ryCreateBtn')) $('ryCreateBtn').addEventListener('click', ryCreateRoom);
     if($('ryJoinBtn')) $('ryJoinBtn').addEventListener('click', ryJoinRoom);
     const exDlg = $('exitDialog');
-    if(exDlg){
+    if(exDlg && !exDlg.dataset.bound){
+      exDlg.dataset.bound = '1';
       exDlg.querySelector('.ex-cancel').addEventListener('click', hideExitDialog);
       exDlg.querySelector('.ex-home').addEventListener('click', () => { hideExitDialog(); showPage('home'); });
       exDlg.querySelector('.ex-exit').addEventListener('click', () => { hideExitDialog(); appExit(); });
@@ -4038,16 +4042,20 @@ safe-buffer/index.js:
       if(b) setRoyaleBet(Number(b.dataset.bet));
     });
     if($('royaleEnterBtn')) $('royaleEnterBtn').addEventListener('click', royaleEnter);
-    if($('homeBtn')) $('homeBtn').addEventListener('click', () => {
-      closeSettingsAnimated();
-      // 游戏中：弹确认框防误触（滑动时碰到顶栏按钮）
-      if(PAGE.current !== 'home'){ showExitDialog(); return; }
-      setTimeout(() => showPage('home'), 180);
-    });
+    if($('homeBtn') && !$('homeBtn').dataset.bound){
+      $('homeBtn').dataset.bound = '1';
+      $('homeBtn').addEventListener('click', () => {
+        closeSettingsAnimated();
+        // 游戏中：弹确认框防误触（滑动时碰到顶栏按钮）
+        if(PAGE.current !== 'home'){ showExitDialog(); return; }
+        setTimeout(() => showPage('home'), 180);
+      });
+    }
     if($('ryCreateBtn')) $('ryCreateBtn').addEventListener('click', ryCreateRoom);
     if($('ryJoinBtn')) $('ryJoinBtn').addEventListener('click', ryJoinRoom);
     const exDlg = $('exitDialog');
-    if(exDlg){
+    if(exDlg && !exDlg.dataset.bound){
+      exDlg.dataset.bound = '1';
       exDlg.querySelector('.ex-cancel').addEventListener('click', hideExitDialog);
       exDlg.querySelector('.ex-home').addEventListener('click', () => { hideExitDialog(); showPage('home'); });
       exDlg.querySelector('.ex-exit').addEventListener('click', () => { hideExitDialog(); appExit(); });
@@ -4906,6 +4914,7 @@ safe-buffer/index.js:
 
   /* ---------- 开场动画：九张奖励照片 ---------- */
   let __bootDone = false;
+  let __bootDoneApplied = false;
   function runBootSplash(done){
     if(__bootDone){ if(done) done(); return; }   // 只跑一次，防止重复进入启动动画
     __bootDone = true;
@@ -4963,7 +4972,8 @@ safe-buffer/index.js:
         splash.classList.remove('show');
         splash.classList.add('gone');
         document.removeEventListener('pointerdown', finish, true);
-        if(done) done();
+        // 只有当前还在启动流程（未进入过游戏）才执行回调，防止把用户从游戏页拽回大厅
+        if(done && !__bootDoneApplied){ __bootDoneApplied = true; done(); }
       }, 500);
     };
     const brand = splash.querySelector('.boot-brand');
@@ -5407,7 +5417,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 99;
+  const GAME_BUILD = 100;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
