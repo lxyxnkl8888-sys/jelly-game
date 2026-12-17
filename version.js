@@ -1,1 +1,1 @@
-window.__gdVersion={"build":126,"note":"v126 离线优先+启动图(保守)+targetSdk34，去掉崩溃的自适应图标/启动屏"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":127,"note":"v127 启动页默认显示，修复先闪主页的问题"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
