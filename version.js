@@ -1,1 +1,1 @@
-window.__gdVersion={"build":113,"note":"v113 启动动画优化（16→53 FPS）+设置页精简"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":115,"note":"v115 代码混淆（网页 terser + Java ProGuard）+ 正式签名"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
