@@ -4042,7 +4042,7 @@ safe-buffer/index.js:
         setTimeout(() => showPage('royale'), 180);
       });
     }
-    if($('royaleClose')) $('royaleClose').addEventListener('click', () => showPage('home'));
+    if($('royaleClose')) $('royaleClose').addEventListener('click', () => showPage('home', {explicit:true}));
     if($('royaleHistoryBtn')){
       $('royaleHistoryBtn').addEventListener('click', () => {
         renderRoyaleHistory();
@@ -4064,7 +4064,7 @@ safe-buffer/index.js:
         closeSettingsAnimated();
         // 游戏中：弹确认框防误触（滑动时碰到顶栏按钮）
         if(PAGE.current !== 'home'){ showExitDialog(); return; }
-        setTimeout(() => showPage('home'), 180);
+        setTimeout(() => showPage('home', {explicit:true}), 180);
       });
     }
     if($('ryCreateBtn')) $('ryCreateBtn').addEventListener('click', ryCreateRoom);
@@ -4073,7 +4073,7 @@ safe-buffer/index.js:
     if(exDlg && !exDlg.dataset.bound){
       exDlg.dataset.bound = '1';
       exDlg.querySelector('.ex-cancel').addEventListener('click', hideExitDialog);
-      exDlg.querySelector('.ex-home').addEventListener('click', () => { hideExitDialog(); showPage('home'); });
+      exDlg.querySelector('.ex-home').addEventListener('click', () => { hideExitDialog(); showPage('home', {explicit:true}); });
       exDlg.querySelector('.ex-exit').addEventListener('click', () => { hideExitDialog(); appExit(); });
       exDlg.addEventListener('click', e => { if(e.target === exDlg) hideExitDialog(); });
     }
@@ -4311,7 +4311,7 @@ safe-buffer/index.js:
         setTimeout(() => showPage('royale'), 180);
       });
     }
-    if($('royaleClose')) $('royaleClose').addEventListener('click', () => showPage('home'));
+    if($('royaleClose')) $('royaleClose').addEventListener('click', () => showPage('home', {explicit:true}));
     if($('royaleHistoryBtn')){
       $('royaleHistoryBtn').addEventListener('click', () => {
         renderRoyaleHistory();
@@ -4333,7 +4333,7 @@ safe-buffer/index.js:
         closeSettingsAnimated();
         // 游戏中：弹确认框防误触（滑动时碰到顶栏按钮）
         if(PAGE.current !== 'home'){ showExitDialog(); return; }
-        setTimeout(() => showPage('home'), 180);
+        setTimeout(() => showPage('home', {explicit:true}), 180);
       });
     }
     if($('ryCreateBtn')) $('ryCreateBtn').addEventListener('click', ryCreateRoom);
@@ -4342,7 +4342,7 @@ safe-buffer/index.js:
     if(exDlg && !exDlg.dataset.bound){
       exDlg.dataset.bound = '1';
       exDlg.querySelector('.ex-cancel').addEventListener('click', hideExitDialog);
-      exDlg.querySelector('.ex-home').addEventListener('click', () => { hideExitDialog(); showPage('home'); });
+      exDlg.querySelector('.ex-home').addEventListener('click', () => { hideExitDialog(); showPage('home', {explicit:true}); });
       exDlg.querySelector('.ex-exit').addEventListener('click', () => { hideExitDialog(); appExit(); });
       exDlg.addEventListener('click', e => { if(e.target === exDlg) hideExitDialog(); });
     }
@@ -5702,7 +5702,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 105;
+  const GAME_BUILD = 106;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
@@ -6524,16 +6524,31 @@ safe-buffer/index.js:
   const PAGE = { current:'home' };
 
   let __lastLevelEnter = 0;   // 最近一次进入游戏页的时间
-  let __traceOn = false;
-  try{ __traceOn = localStorage.getItem('gd-trace') === '1'; }catch(e){}
-  function showPage(name){
+  let __traceOn = true;   // v106 诊断版：默认开启页面切换追踪
+  function showPage(name, opts){
+    const explicit = !!(opts && opts.explicit);   // 显式用户操作（返回大厅按钮等）
+    // 防误弹回：游戏页 → 大厅 只允许"显式操作"，其它一律拦截并上报
+    if(name === 'home' && !explicit && PAGE.current && PAGE.current !== 'home'){
+      try{
+        const st = new Error().stack.split('\n').slice(1,6).join(' | ').slice(0,240);
+        gdReportErr('已拦截非显式回大厅 from:'+PAGE.current+' | '+st);
+      }catch(e){}
+      return;
+    }
+    // 常开诊断：只在"离开游戏页回到大厅"时上报（事件稀疏，开销可忽略）
+    if(name === 'home' && PAGE.current && PAGE.current !== 'home'){
+      try{
+        const st = new Error().stack.split('\n').slice(1,6).join(' | ').slice(0,240);
+        gdReportErr('→home from:'+PAGE.current+' | '+st);
+      }catch(e){}
+    }
     if(__traceOn){ try{
       const stack = new Error().stack.split('\n').slice(1,5).join(' | ').slice(0,200);
       gdReportErr('showPage:'+name+' from:'+(PAGE.current||'')+' stack:'+stack);
     }catch(e){} }
     // 刚进游戏页 1.5 秒内，禁止切回大厅（防误触弹回）
     if(name === 'home' && PAGE.current !== 'home' && Date.now() - __lastLevelEnter < 1500){
-      gdReportErr('拦截:进游戏1.5秒内切回大厅');
+      gdReportErr('已拦截:进游戏1.5秒内切回大厅');
       const ex = document.getElementById('exitDialog');
       if(ex) ex.classList.remove('show');
       return;
@@ -6901,6 +6916,15 @@ safe-buffer/index.js:
     gdReportErr('promise:' + e.reason);
   });
 
+  /* 诊断：记录每次页面加载（可识别"整页刷新"型弹回） */
+  try{
+    const key = 'gd-boot-log';
+    const log = JSON.parse(localStorage.getItem(key) || '[]');
+    log.push({t:Date.now(), url:String(location.href).slice(0,80), ref:String(document.referrer||'').slice(0,50)});
+    localStorage.setItem(key, JSON.stringify(log.slice(-10)));
+    setTimeout(() => { gdReportErr('BOOT build:'+GAME_BUILD+' url:'+String(location.href).slice(0,60)+' ref:'+String(document.referrer||'-').slice(0,40)); }, 2500);
+  }catch(e){}
+
   function init(){
     bindPlatformEvents();
     bindHome();
@@ -6928,7 +6952,7 @@ safe-buffer/index.js:
       if(autoSession && validSnapshot(autoSession)) resumeSession(autoSession);
       else if(pendingCarry && pendingCarry.fromLevel >= level) startLevel(pendingCarry.fromLevel + 1);
       else startLevel(level);
-      runBootSplash(() => showPage('home'));
+      runBootSplash(() => showPage('home', {explicit:true}));
     });
   }
 
