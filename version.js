@@ -1,1 +1,1 @@
-window.__gdVersion={"build":131,"note":"v131 设置页显示网页版本+安装包版本，区分热更新与包版本"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":132,"note":"v132 更新源加 jsDelivr 备源（网页+原生双 fallback）"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
