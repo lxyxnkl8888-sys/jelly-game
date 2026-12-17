@@ -5702,7 +5702,7 @@ safe-buffer/index.js:
   }
 
   /* ---------- 应用内自动更新（热更新网页内容，无需重装） ---------- */
-  const GAME_BUILD = 106;
+  const GAME_BUILD = 107;
   const UPDATE_BASES = ['https://lxyxnkl8888-sys.github.io/jelly-game', 'http://192.168.5.4:8099', 'http://127.0.0.1:8099'];
 
   function isBundledBuild(){
@@ -6527,6 +6527,12 @@ safe-buffer/index.js:
   let __traceOn = true;   // v106 诊断版：默认开启页面切换追踪
   function showPage(name, opts){
     const explicit = !!(opts && opts.explicit);   // 显式用户操作（返回大厅按钮等）
+    // 记录"当前在玩哪个页面"，用于页面被刷新/回收后原地恢复
+    try{
+      if(name === 'home') localStorage.removeItem('gd-in-game');
+      else localStorage.setItem('gd-in-game', name);
+    }catch(e){}
+
     // 防误弹回：游戏页 → 大厅 只允许"显式操作"，其它一律拦截并上报
     if(name === 'home' && !explicit && PAGE.current && PAGE.current !== 'home'){
       try{
@@ -6947,12 +6953,19 @@ safe-buffer/index.js:
     bindEvents();
     startRefreshDriver();
     layout();
+    let __restorePage = null;
+    try{ __restorePage = localStorage.getItem('gd-in-game'); }catch(e){}
     requestAnimationFrame(() => {
       layout();
-      if(autoSession && validSnapshot(autoSession)) resumeSession(autoSession);
+      const hasSession = autoSession && validSnapshot(autoSession);
+      if(hasSession) resumeSession(autoSession);
       else if(pendingCarry && pendingCarry.fromLevel >= level) startLevel(pendingCarry.fromLevel + 1);
       else startLevel(level);
-      runBootSplash(() => showPage('home', {explicit:true}));
+      runBootSplash(() => {
+        // 若上次退出时正在游戏页（含被系统回收/刷新），原地恢复，避免"被弹回大厅"
+        if(__restorePage && hasSession) showPage(__restorePage, {explicit:true});
+        else showPage('home', {explicit:true});
+      });
     });
   }
 
