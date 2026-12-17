@@ -1,1 +1,1 @@
-window.__gdVersion={"build":130,"note":"v130 介绍页补充金币玩法章节"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":131,"note":"v131 设置页显示网页版本+安装包版本，区分热更新与包版本"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
