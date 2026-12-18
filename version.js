@@ -1,1 +1,1 @@
-window.__gdVersion={"build":141,"note":"v141 大逃杀渲染优化：数据签名比对按需更新，消除每 5 秒全量重画闪烁"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":142,"note":"v142 介绍页改翻页式（左右滑动/按钮翻页，方便截图）+ 开发者二维码放大"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
