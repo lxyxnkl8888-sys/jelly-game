@@ -1,1 +1,1 @@
-window.__gdVersion={"build":143,"note":"v143 介绍页修复：裸标签清除+hero文字对比度提升"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":144,"note":"v144 介绍页优化：导航显示页名+每页页徽标"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
