@@ -1,1 +1,1 @@
-window.__gdVersion={"build":139,"note":"v139 更新弹窗浅色模式文字颜色修复（白底深字）"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":140,"note":"v140 APK 下载改 4 线程分块加速 + PackageInstaller 安装"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
