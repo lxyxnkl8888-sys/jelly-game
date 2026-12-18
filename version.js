@@ -1,1 +1,1 @@
-window.__gdVersion={"build":138,"note":"v138 回大厅隐藏游戏页（修复透明背景下页面叠加穿帮）+ 设置项不再自动关面板"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":139,"note":"v139 更新弹窗浅色模式文字颜色修复（白底深字）"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
