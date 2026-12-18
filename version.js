@@ -1,1 +1,1 @@
-window.__gdVersion={"build":148,"note":"v148 修复 APK 下载后无文件：安装拉起兼容 Android 12+，安装包同步到公共 Download"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":149,"note":"v146 修复：进大逃杀/联机时消消乐棋盘透出（页面显隐）"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
