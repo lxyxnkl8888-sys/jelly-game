@@ -1,1 +1,1 @@
-window.__gdVersion={"build":162,"note":"修复影视订阅浮层iframe高度只有150px的问题"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":165,"note":"选源观看：影视订阅直接选源看片，ExoPlayer自适应播放提升流畅度"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
