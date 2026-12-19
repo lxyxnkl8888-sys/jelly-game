@@ -1,1 +1,1 @@
-window.__gdVersion={"build":161,"note":"接入御TV影视订阅站：设置页新增入口，支持内嵌浮层浏览与系统浏览器打开"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":162,"note":"修复影视订阅浮层iframe高度只有150px的问题"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
