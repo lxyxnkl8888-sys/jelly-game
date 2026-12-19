@@ -1,1 +1,1 @@
-window.__gdVersion={"build":153,"note":"v155 连萌选择页文案垂直居中"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":154,"note":"v156 灯箱预览去×改系统返回键关闭"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
