@@ -1,1 +1,1 @@
-window.__gdVersion={"build":165,"note":"选源观看：影视订阅直接选源看片，ExoPlayer自适应播放提升流畅度"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}
+window.__gdVersion={"build":166,"note":"修复选源播放闪退（补ACCESS_NETWORK_STATE权限），新增崩溃日志捕获与展示"};try{window.__gdVersionSink&&window.__gdVersionSink(window.__gdVersion);}catch(e){}

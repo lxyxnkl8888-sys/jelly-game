@@ -1,1 +1,1 @@
-{"build": 165, "note": "选源观看：影视订阅直接选源看片，ExoPlayer自适应播放提升流畅度"}
+{"build": 166, "note": "修复选源播放闪退（补ACCESS_NETWORK_STATE权限），新增崩溃日志捕获与展示"}
